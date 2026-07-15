@@ -1,0 +1,11 @@
+{
+  "name": "zingroll-analytics-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Live analytics dashboard + live event feed backed by the Zingroll BigQuery proxy",
+  "main": "server.js",
+  "scripts": {
+    "prestart": "lsof -ti:8787 | xargs kill -9 2>/dev/null; true",
+    "start": "node server.js"
+  }
+}

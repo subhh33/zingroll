@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Zingroll Analytics — Live Events</title>
+<link rel="stylesheet" href="/style.css" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="topnav">
+  <div class="brand">Zingroll Analytics</div>
+  <nav>
+    <a href="/">Dashboard</a>
+    <a href="/live.html" class="active">Live Events</a>
+    <a href="/database.html">Database</a>
+  </nav>
+  <div class="spacer"></div>
+  <select class="limit-select" id="dateSelect"></select>
+  <button class="refresh-btn" id="refreshNow">Refresh now</button>
+  <div class="status-pill">
+    <span class="dot" id="statusDot"></span>
+    <span id="statusText">connecting…</span>
+    <span id="countdownWrap">· next in <span class="countdown" id="countdown">60</span>s</span>
+  </div>
+</div>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<main>
+  <div class="kpi-row">
+    <div class="tile">
+      <div class="label">Last 1 minute</div>
+      <div class="value" id="kpi1m">—</div>
+      <div class="sub">events</div>
+    </div>
+    <div class="tile">
+      <div class="label">Last 5 minutes</div>
+      <div class="value" id="kpi5m">—</div>
+      <div class="sub">events</div>
+    </div>
+    <div class="tile">
+      <div class="label">Events today</div>
+      <div class="value" id="kpiToday">—</div>
+      <div class="sub" id="kpiTodayTable">&nbsp;</div>
+    </div>
+    <div class="tile">
+      <div class="label">Latest event</div>
+      <div class="value" id="kpiLatest" style="font-size:18px">—</div>
+      <div class="sub" id="kpiLatestSub">&nbsp;</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3 id="sparkTitle">Events per minute — last 30 min</h3>
+      <span class="card-note" id="sparkNote">auto-refreshes every 60s</span>
+    </div>
+    <div class="chart-med"><canvas id="sparkChart"></canvas></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>Live event feed</h3>
+      <div class="toolbar">
+        <div class="scope-toggle" id="platformToggle">
+          <button data-platform="all" class="active">Overall</button>
+          <button data-platform="IOS">iOS</button>
+          <button data-platform="ANDROID">Android</button>
+        </div>
+        <input class="filter-input" id="userFilter" placeholder="Filter by User ID…" />
+        <span class="card-note" id="feedNote">newest first · last 100</span>
+      </div>
+    </div>
+    <table class="data-table">
+      <thead>
+        <tr><th>Time</th><th>Event</th><th>Platform</th><th>Device</th><th>Location</th><th>User ID</th></tr>
+      </thead>
+      <tbody id="feedBody"></tbody>
+    </table>
+    <div class="empty-note" id="emptyNote" style="display:none">No events yet today.</div>
+    <div style="text-align:center; margin-top:12px">
+      <button class="refresh-btn" id="loadMoreBtn">Load more</button>
+    </div>
+  </div>
+</main>
+
+<script src="/shared.js"></script>
+<script src="/live.js"></script>
+</body>
+</html>

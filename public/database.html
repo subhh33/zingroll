@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Zingroll Analytics — Database</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<div class="topnav">
+  <div class="brand">Zingroll Analytics</div>
+  <nav>
+    <a href="/">Dashboard</a>
+    <a href="/live.html">Live Events</a>
+    <a href="/database.html" class="active">Database</a>
+  </nav>
+  <div class="spacer"></div>
+  <div class="status-pill"><span class="dot" id="statusDot"></span><span id="statusText">connecting…</span></div>
+</div>
+
+<main>
+  <div class="card">
+    <div class="card-head">
+      <h3>Tables</h3>
+      <div class="toolbar">
+        <input class="filter-input" id="tableFilter" placeholder="Filter tables… e.g. events_intraday" />
+        <button class="refresh-btn" id="reloadTables">Refresh</button>
+      </div>
+    </div>
+    <div class="scroll-y">
+      <table class="data-table">
+        <thead>
+          <tr><th>Table</th><th>Type</th><th>Rows</th><th>Size</th><th>Last modified</th></tr>
+        </thead>
+        <tbody id="tablesBody"></tbody>
+      </table>
+    </div>
+    <div class="empty-note" id="tablesEmpty" style="display:none">No tables found.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>Schema <span id="schemaTableName" class="card-note"></span></h3>
+    </div>
+    <table class="data-table" id="schemaTable">
+      <thead>
+        <tr><th style="width:40px">#</th><th>Column</th><th>Type</th></tr>
+      </thead>
+      <tbody id="schemaBody"></tbody>
+    </table>
+    <div class="empty-note" id="schemaEmpty">Select a table above to see its schema.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>Raw rows <span id="rowsTableName" class="card-note"></span></h3>
+      <div class="toolbar">
+        <input class="filter-input" id="rowFilter" placeholder="Search within loaded rows…" />
+        <select class="limit-select" id="rowLimit">
+          <option value="10">10 rows</option>
+          <option value="25" selected>25 rows</option>
+          <option value="50">50 rows</option>
+          <option value="100">100 rows</option>
+        </select>
+        <button class="refresh-btn" id="reloadRows">Load rows</button>
+      </div>
+    </div>
+    <div class="raw-rows scroll-y" id="rawRows" style="max-height:640px"></div>
+    <div class="empty-note" id="rowsEmpty">Select a table above to preview its raw data.</div>
+  </div>
+</main>
+
+<script src="/shared.js"></script>
+<script src="/database.js"></script>
+</body>
+</html>
